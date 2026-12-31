@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cutting Room — My 2026 in 23 Frames</title>
+<meta name="description" content="A personal archive of URSAprotocol's 2026: films, code, games, gates and small real wins, cut like a film and sealed on Solana devnet.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="sprockets" aria-hidden="true"></div>
+  <p class="kicker">DEV New Year Challenge · Build Your 2026 Archive</p>
+  <h1>The Cutting Room</h1>
+  <p class="sub">My 2026 in <span id="frameCount">23</span> frames — films, code, games, gates,
+  and small real wins. Cut in Bandung, Indonesia, on a strict $0 budget:
+  no entry fees, no deposits, no paid credits. Ever.</p>
+  <div class="hero-stats" id="heroStats"></div>
+  <div class="sprockets" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="scrubTitle">
+    <h2 id="scrubTitle">🎞️ Scrub the year</h2>
+    <p class="hint">Drag the playhead. Frames after the playhead stay on the cutting-room floor.
+    Press play and December runs at 24 frames per… well, per second-ish.</p>
+    <div class="scrub-row">
+      <button id="playBtn" type="button">▶ Play</button>
+      <input id="scrub" type="range" min="0" max="28" value="28" step="1"
+             aria-label="Playhead: days since 3 December 2026">
+      <output id="timecode" for="scrub">TC 2026-12-31</output>
+    </div>
+    <div class="filters">
+      <div id="catFilters" role="group" aria-label="Filter by category"></div>
+      <input id="search" type="search" placeholder="Search frames… (try: gate, film, GitHub)"
+             aria-label="Search frames">
+    </div>
+    <p class="hint" id="visibleCount"></p>
+    <div id="frames" class="frames"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="ledgerTitle">
+    <h2 id="ledgerTitle">📒 The $0 ledger</h2>
+    <p class="hint">Computed live from the same frame data the timeline renders — and the same
+    rows loaded into the Snowflake warehouse (SQL in <code>snowflake.sql</code>).</p>
+    <div id="ledger"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="askTitle">
+    <h2 id="askTitle">🎙️ Ask the projectionist</h2>
+    <p class="hint">Powered by <strong>Google AI</strong>: Chrome's built-in Gemini Nano
+    (<code>LanguageModel</code> API) answers from the archive frames, entirely on your device.
+    No Nano? A local retrieval layer answers from the same frames and says so.</p>
+    <p class="badge" id="aiBadge">Checking for Gemini Nano…</p>
+    <div class="ask-row">
+      <input id="askInput" type="text" maxlength="200"
+             placeholder="What did the gates teach you?" aria-label="Ask the archive a question">
+      <button id="askBtn" type="button">Ask</button>
+    </div>
+    <div class="ask-samples">
+      <button type="button" class="sample">What did the gates teach you?</button>
+      <button type="button" class="sample">Which films were submitted?</button>
+      <button type="button" class="sample">What actually paid?</button>
+    </div>
+    <div id="askOut" class="ask-out" aria-live="polite"></div>
+    <button id="summaryBtn" type="button">✂️ Director's cut summary (Google AI Summarizer)</button>
+    <div id="summaryOut" class="ask-out" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="sealTitle">
+    <h2 id="sealTitle">⛓️ Seal the archive on Solana</h2>
+    <p class="hint">The archive is canonicalised and hashed with SHA-256 in your browser.
+    The seal binds that hash to a live Solana slot and blockhash, then rehearses the exact
+    Memo-program transaction through <code>simulateTransaction</code> — the real program runs,
+    the log comes back, and no wallet signs anything. Honest label: this is a live devnet
+    rehearsal, not an anchored mainnet transaction.</p>
+    <div class="seal-grid">
+      <div><span class="seal-label">Archive hash (SHA-256)</span><code id="sealHash">computing…</code></div>
+      <div><span class="seal-label">Memo payload</span><code id="sealMemo">—</code></div>
+      <div><span class="seal-label">Live slot</span><code id="sealSlot">—</code></div>
+      <div><span class="seal-label">Blockhash</span><code id="sealBlockhash">—</code></div>
+    </div>
+    <div class="ask-row">
+      <label for="payerInput">Rehearsal fee payer (devnet test wallet, simulation only)</label>
+    </div>
+    <div class="ask-row">
+      <input id="payerInput" type="text" spellcheck="false"
+             value="F67P3RLLHWEbSDRUx61dTzFWe7NZLA1cdzyqB2jmtvTT" aria-label="Devnet rehearsal fee payer address">
+      <button id="sealBtn" type="button">Seal + rehearse on devnet</button>
+    </div>
+    <pre id="sealOut" class="seal-out" aria-live="polite">Not sealed yet this visit.</pre>
+  </section>
+
+  <section class="panel" aria-labelledby="snowTitle">
+    <h2 id="snowTitle">❄️ The warehouse cut (Snowflake)</h2>
+    <p class="hint">The same 23 frames live in a Snowflake warehouse as
+    <code>CUTTING_ROOM.ARCHIVE.FRAMES</code>, with analytical views for rhythm, outcomes and
+    the gate tax. The full DDL, load and views are in <code>snowflake.sql</code> in the repo;
+    the table below is the view output, reproduced so judges never hit a dead panel.</p>
+    <div id="snowOut"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Built solo by URSAprotocol · Bandung, Indonesia · $0 spent ·
+  <a href="https://github.com/edanteuu/cutting-room-2026-archive">Source on GitHub</a> ·
+  AI assistance disclosed: code and copy were built with an AI agent, directed and verified by me;
+  every frame, date and number is from my own records.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
